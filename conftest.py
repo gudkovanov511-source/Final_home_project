@@ -2,6 +2,7 @@ import pytest
 import os
 import configparser
 import allure
+from pages.board_api import BoardApi
 from dotenv import load_dotenv
 from selenium import webdriver
 from selenium.webdriver.support.wait import WebDriverWait
@@ -41,3 +42,27 @@ def authorized_page(browser):
     )
 
     return auth_page
+
+
+@pytest.fixture
+def api_client():
+    token = os.getenv("WEEEK_API_TOKEN")
+    return BoardApi(token)
+
+
+@pytest.fixture
+def no_auth_client():
+    return BoardApi(token="")
+
+
+@pytest.fixture
+def create_dummy_board(api_client):
+    response = api_client.create_new_board("Dummy", 1)
+    board_id = response["board"]["id"]
+    yield board_id
+    api_client.delete_board(board_id)
+
+
+@pytest.fixture
+def project_id():
+    return int(os.getenv("WEEEK_PROJECT_ID"))
