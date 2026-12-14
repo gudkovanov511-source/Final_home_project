@@ -9,7 +9,8 @@ import allure
 def test_get_all_boards(api_client, project_id):
     resp = api_client.get_all_boards(project_id)
 
-    assert "boards" in resp
+    with allure.step("проверяем, что в теле ответа есть доски"):
+        assert "boards" in resp
 
 
 @allure.epic("Weeek API")
@@ -21,8 +22,11 @@ def test_create_board(api_client, project_id):
     resp = api_client.create_new_board("Новая доска", project_id)
     board_id = resp["board"]["id"]
 
-    assert resp["board"]["name"] == "Новая доска"
-    assert resp["board"]["id"] != 0
+    with allure.step(
+         "проверяем, что в теле ответа отражается верное название доски"):
+        assert resp["board"]["name"] == "Новая доска"
+    with allure.step("проверяем, что id не равно 0"):
+        assert resp["board"]["id"] != 0
 
     api_client.delete_board(board_id)
 
@@ -38,9 +42,13 @@ def test_delete_board(api_client, project_id):
     board_id = resp["board"]["id"]
     list_after = api_client.get_all_boards(project_id)
 
-    assert len(list_after["boards"]) - len(list_before["boards"]) == 1
+    with allure.step("Проверяем, что список досок стал больше на 1"):
+        assert len(list_after["boards"]) - len(list_before["boards"]) == 1
 
     api_client.delete_board(board_id)
     list_new = api_client.get_all_boards(project_id)
 
-    assert len(list_before["boards"]) == len(list_new["boards"])
+    with allure.step(
+        "Проверяем, что после удаления длина списка стала такой же,"
+         " как до создания новой доски"):
+        assert len(list_before["boards"]) == len(list_new["boards"])
