@@ -1,0 +1,10 @@
+{
+  "board": {
+    "name": "Доска для теста",
+    "updated_name": "Обновлённое название"
+  },
+  "user": {
+    "name": "Ольга Гудкова",
+    "email": "gudkovanov511@gmail.com"
+  }
+}

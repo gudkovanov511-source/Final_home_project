@@ -8,6 +8,7 @@ from selenium import webdriver
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from pages.auth_page import AuthPage
+from test_data.data_provider import DataProvider
 
 
 load_dotenv()
@@ -66,3 +67,9 @@ def create_dummy_board(api_client):
 @pytest.fixture
 def project_id():
     return int(os.getenv("WEEEK_PROJECT_ID"))
+
+
+@pytest.fixture(scope="session")
+def test_data():
+    file_path = os.path.join(os.path.dirname(__file__), "test_data.json")
+    return DataProvider(file_path)

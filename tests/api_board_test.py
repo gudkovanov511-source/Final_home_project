@@ -15,16 +15,17 @@ def test_get_all_boards(api_client, project_id):
 
 @allure.epic("Weeek API")
 @allure.feature("Управление досками")
-@allure.story("Получение списка досок")
-@allure.title("Проверка получения списка всех досок проекта")
+@allure.story("Создание доски")
+@allure.title("Проверка создания новой доски в проекте")
 @allure.severity(allure.severity_level.CRITICAL)
-def test_create_board(api_client, project_id):
-    resp = api_client.create_new_board("Новая доска", project_id)
+def test_create_board(api_client, project_id, test_data):
+    name = test_data.get_board_name()
+    resp = api_client.create_new_board(name, project_id)
     board_id = resp["board"]["id"]
 
     with allure.step(
          "проверяем, что в теле ответа отражается верное название доски"):
-        assert resp["board"]["name"] == "Новая доска"
+        assert resp["board"]["name"] == name
     with allure.step("проверяем, что id не равно 0"):
         assert resp["board"]["id"] != 0
 
@@ -33,12 +34,13 @@ def test_create_board(api_client, project_id):
 
 @allure.epic("Weeek API")
 @allure.feature("Управление досками")
-@allure.story("Получение списка досок")
-@allure.title("Проверка получения списка всех досок проекта")
+@allure.story("Удаление доски")
+@allure.title("Проверка удаления доски")
 @allure.severity(allure.severity_level.NORMAL)
-def test_delete_board(api_client, project_id):
+def test_delete_board(api_client, project_id, test_data):
     list_before = api_client.get_all_boards(project_id)
-    resp = api_client.create_new_board("Новая доска", project_id)
+    name = test_data.get_board_name()
+    resp = api_client.create_new_board(name, project_id)
     board_id = resp["board"]["id"]
     list_after = api_client.get_all_boards(project_id)
 
